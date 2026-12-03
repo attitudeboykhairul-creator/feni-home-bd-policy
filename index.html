@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feni Home BD — Account &amp; Data Deletion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald-deep: #0B6E4F;
+            --emerald-dark: #053E2C;
+            --emerald-light: #10B981;
+            --emerald-tint: #ECFDF5;
+            --emerald-border: #A7F3D0;
+            --danger: #DC2626;
+            --danger-dark: #B91C1C;
+            --whatsapp: #16A34A;
+            --whatsapp-dark: #15803D;
+            --bg-app: #F0F5F3;
+            --surface: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --border-light: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* মোবাইল-ফার্স্ট অ্যাপ শেল */
+        .mobile-shell {
+            width: 100%;
+            max-width: 460px;
+            min-height: 100vh;
+            background-color: var(--bg-app);
+            padding-bottom: 32px;
+        }
+
+        /* প্রিমিয়াম কার্ভড অ্যাপ হেডার */
+        .app-header {
+            background: radial-gradient(circle at top right, #138A63 0%, var(--emerald-deep) 45%, var(--emerald-dark) 100%);
+            color: #FFFFFF;
+            padding: 28px 20px 56px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 8px 24px rgba(5, 62, 44, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            top: -60px;
+            right: -50px;
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-icon {
+            width: 46px;
+            height: 46px;
+            background: #FFFFFF;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-title p {
+            font-size: 12.5px;
+            opacity: 0.88;
+        }
+
+        .verified-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(6px);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .hero-headline {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-headline h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hero-headline p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* মেইন কনটেন্ট এরিয়া */
+        .content-wrap {
+            padding: 0 16px;
+            margin-top: -34px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--border-light);
+            margin-bottom: 14px;
+        }
+
+        .card-heading {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--emerald-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ২x২ ডেটা গ্রিড */
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .data-tile {
+            background: var(--emerald-tint);
+            border: 1px solid var(--emerald-border);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--emerald-dark);
+        }
+
+        .data-tile svg {
+            flex-shrink: 0;
+            color: var(--emerald-deep);
+        }
+
+        .inapp-tip {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-radius: 12px;
+            padding: 11px 13px;
+            font-size: 12.5px;
+            color: #92400E;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+        }
+
+        .inapp-tip svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ফরম ডিজাইন */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            color: var(--text-muted);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 14px 11px 40px;
+            border: 1.5px solid var(--border-light);
+            border-radius: 13px;
+            font-size: 14.5px;
+            font-family: inherit;
+            color: var(--text-primary);
+            background: #F8FAFC;
+            transition: all 0.2s ease;
+        }
+
+        textarea.form-control {
+            padding-left: 14px;
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            outline: none;
+            background: #FFFFFF;
+            border-color: var(--emerald-deep);
+            box-shadow: 0 0 0 4px rgba(11, 110, 79, 0.12);
+        }
+
+        .confirm-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #F8FAFC;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 11px 12px;
+            margin: 14px 0 18px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .confirm-label input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--emerald-deep);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* বাটন ডিজাইন */
+        .btn {
+            width: 100%;
+            min-height: 50px;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.18s ease;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.985);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.24);
+        }
+
+        .btn-danger:disabled {
+            background: #94A3B8;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .divider-or {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 14px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .divider-or::before,
+        .divider-or::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .divider-or span {
+            padding: 0 10px;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
+        }
+
+        .btn-outline {
+            background: #FFFFFF;
+            color: var(--emerald-deep);
+            border: 1.5px solid var(--emerald-deep);
+            margin-top: 10px;
+        }
+
+        /* লোডিং স্পিনার */
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #FFFFFF;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* সফল সাবমিট ভিউ */
+        .success-view {
+            display: none;
+            text-align: center;
+            padding: 16px 4px;
+        }
+
+        .success-badge {
+            width: 68px;
+            height: 68px;
+            background: var(--emerald-tint);
+            border: 2px solid var(--emerald-border);
+            color: var(--emerald-deep);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .success-view h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--emerald-dark);
+            margin-bottom: 8px;
+        }
+
+        .success-view p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        /* কমপ্লায়েন্স ও ফুটার */
+        .compliance-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid var(--border-light);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .compliance-card strong {
+            color: var(--emerald-dark);
+        }
+
+        .compliance-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dashed var(--border-light);
+            gap: 8px;
+        }
+
+        .compliance-row:last-child {
+            border-bottom: none;
+        }
+
+        .app-footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-shell">
+    <!-- অ্যাপ স্টাইল সবুজ হেডার -->
+    <header class="app-header">
+        <div class="header-top">
+            <div class="brand-wrap">
+                <div class="app-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3L2 11H5V20H10V14H14V20H19V11H22L12 3Z" fill="#0B6E4F"/>
+                    </svg>
+                </div>
+                <div class="brand-title">
+                    <h1>Feni Home BD</h1>
+                    <p>বাড়ি খুঁজুন, জীবন গড়ুন</p>
+                </div>
+            </div>
+            <div class="verified-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                </svg>
+                অফিশিয়াল পোর্টাল
+            </div>
+        </div>
+
+        <div class="hero-headline">
+            <h2>অ্যাকাউন্ট ও ডেটা ডিলিট পোর্টাল</h2>
+            <p>Account &amp; Personal Data Deletion Request</p>
+        </div>
+    </header>
+
+    <main class="content-wrap">
+        <!-- তথ্য কার্ড -->
+        <div class="card">
+            <div class="card-heading">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+                ডিলিট করলে কী কী মুছে যাবে?
+            </div>
+
+            <div class="data-grid">
+                <div class="data-tile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    প্রোফাইল ও ফোন
+                </div>
+                <div class="data-tile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                    সেভ করা বাসা
+                </div>
+                <div class="data-tile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    এলাকা এলার্ট
+                </div>
+                <div class="data-tile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                    চ্যাট ও পোস্ট
+                </div>
+            </div>
+
+            <div class="inapp-tip">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                </svg>
+                <div>
+                    অ্যাপ ইন্সটল থাকলে সরাসরি <strong>প্রোফাইল &gt; Delete Account</strong> থেকে তাৎক্ষণিক ডিলিট করতে পারবেন। অ্যাপ ছাড়া ডিলিট করতে নিচের ফরম পূরণ করুন (সর্বোচ্চ <strong>৭ কার্যদিবসে</strong> সকল ডেটা স্থায়ীভাবে মুছে ফেলা হবে)।
+                </div>
+            </div>
+        </div>
+
+        <!-- ফরম কার্ড -->
+        <div class="card">
+            <div id="formContainer">
+                <div class="card-heading">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                    ডিলিট রিকোয়েস্ট ফরম
+                </div>
+
+                <form id="deleteForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">আপনার পুরো নাম *</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                            </span>
+                            <input type="text" id="fullName" name="name" class="form-control" placeholder="যেমন: মোঃ কামাল উদ্দিন" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">রেজিস্টার্ড ইমেইল / জিমেইল *</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </span>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="example@gmail.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">রেজিস্টার্ড মোবাইল নম্বর *</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                </svg>
+                            </span>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="01XXXXXXXXX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="reason">ডিলিটের কারণ (ঐচ্ছিক)</label>
+                        <textarea id="reason" name="reason" class="form-control" placeholder="প্রয়োজনে কোনো মন্তব্য লিখুন..."></textarea>
+                    </div>
+
+                    <label class="confirm-label">
+                        <input type="checkbox" id="confirmCheck" required>
+                        <span>আমি নিশ্চিত যে আমার <strong>Feni Home BD</strong> অ্যাকাউন্ট ও সকল তথ্য স্থায়ীভাবে মুছে ফেলা হোক। মুছে ফেলার পর তা আর ফেরত পাওয়া যাবে না।</span>
+                    </label>
+
+                    <button type="submit" id="submitBtn" class="btn btn-danger">
+                        <span class="spinner" id="btnSpinner"></span>
+                        <span id="btnText">অ্যাকাউন্ট ডিলিট রিকোয়েস্ট পাঠান</span>
+                    </button>
+                </form>
+
+                <div class="divider-or"><span>অথবা</span></div>
+
+                <!-- নম্বর না দেখিয়ে ক্লিন হোয়াটসঅ্যাপ বাটন -->
+                <button type="button" onclick="sendWhatsApp()" class="btn btn-whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.98 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM16.53 14.07C16.29 13.95 15.08 13.35 14.85 13.27C14.63 13.19 14.47 13.15 14.3 13.4C14.14 13.64 13.67 14.19 13.53 14.36C13.38 14.52 13.24 14.54 13 14.42C12.75 14.3 11.97 14.04 11.03 13.21C10.3 12.56 9.81 11.75 9.67 11.51C9.53 11.26 9.66 11.13 9.78 11.01C9.89 10.9 10.02 10.72 10.15 10.58C10.27 10.44 10.31 10.33 10.39 10.17C10.47 10.01 10.43 9.87 10.37 9.75C10.31 9.63 9.82 8.42 9.61 7.93C9.41 7.45 9.21 7.52 9.06 7.51C8.92 7.5 8.76 7.5 8.59 7.5C8.43 7.5 8.16 7.56 7.94 7.8C7.71 8.05 7.08 8.64 7.08 9.84C7.08 11.05 7.96 12.22 8.08 12.38C8.2 12.54 9.81 15.02 12.27 16.08C12.86 16.33 13.31 16.49 13.67 16.6C14.26 16.79 14.79 16.76 15.22 16.7C15.69 16.63 16.67 16.1 16.88 15.53C17.08 14.95 17.08 14.46 17.02 14.36C16.96 14.26 16.78 14.19 16.53 14.07Z"/>
+                    </svg>
+                    হোয়াটসঅ্যাপে রিকোয়েস্ট পাঠান
+                </button>
+            </div>
+
+            <!-- সাবমিট সম্পন্ন মেসেজ -->
+            <div id="successPanel" class="success-view">
+                <div class="success-badge">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                </div>
+                <h3>আবেদন সফলভাবে জমা হয়েছে!</h3>
+                <p>
+                    আপনার অ্যাকাউন্ট ডিলিটের অনুরোধটি সফলভাবে গৃহীত হয়েছে। যাচাই শেষে সর্বোচ্চ <strong>৭ কার্যদিবসের</strong> মধ্যে আপনার সকল ব্যক্তিগত তথ্য স্থায়ীভাবে মুছে ফেলা হবে।
+                </p>
+                <button type="button" onclick="sendWhatsApp()" class="btn btn-whatsapp">
+                    হোয়াটসঅ্যাপে তাৎক্ষণিক জানান
+                </button>
+                <button type="button" onclick="resetForm()" class="btn btn-outline">
+                    ফিরে যান
+                </button>
+            </div>
+        </div>
+
+        <!-- গুগল প্লে কনসোল কমপ্লায়েন্স তথ্য -->
+        <div class="compliance-card">
+            <div class="compliance-row">
+                <span>অ্যাপের নাম</span>
+                <strong>Feni Home BD</strong>
+            </div>
+            <div class="compliance-row">
+                <span>প্যাকেজ আইডি</span>
+                <strong>com.aistudio.fenihomebd.kxzqmr</strong>
+            </div>
+            <div class="compliance-row">
+                <span>সাপোর্ট ইমেইল</span>
+                <strong>mdtusharbay@gmail.com</strong>
+            </div>
+            <div class="compliance-row">
+                <span>ডেটা সংরক্ষণ</span>
+                <strong>ডিলিটের পর কোনো ডেটা রাখা হয় না</strong>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        © ২০২৬ <strong>Feni Home BD</strong> • সর্বস্বত্ব সংরক্ষিত
+    </footer>
+</div>
+
+<script>
+    async function handleFormSubmit(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const reason = document.getElementById('reason').value.trim() || 'Not specified';
+        const btn = document.getElementById('submitBtn');
+        const spinner = document.getElementById('btnSpinner');
+        const btnText = document.getElementById('btnText');
+
+        btn.disabled = true;
+        spinner.style.display = 'inline-block';
+        btnText.innerText = 'পাঠানো হচ্ছে...';
+
+        try {
+            const response = await fetch('https://formsubmit.co/ajax/mdtusharbay@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: 'Feni Home BD - Account Deletion Request (' + phone + ')',
+                    _template: 'table',
+                    _captcha: 'false',
+                    App_Name: 'Feni Home BD',
+                    Full_Name: name,
+                    Registered_Email: email,
+                    Phone_Number: phone,
+                    Reason: reason
+                })
+            });
+
+            if (response.ok) {
+                document.getElementById('formContainer').style.display = 'none';
+                document.getElementById('successPanel').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                fallbackMailto(name, email, phone, reason);
+            }
+        } catch (err) {
+            fallbackMailto(name, email, phone, reason);
+        } finally {
+            btn.disabled = false;
+            spinner.style.display = 'none';
+            btnText.innerText = 'অ্যাকাউন্ট ডিলিট রিকোয়েস্ট পাঠান';
+        }
+    }
+
+    function fallbackMailto(name, email, phone, reason) {
+        const subject = encodeURIComponent('Feni Home BD - Account Deletion Request (' + phone + ')');
+        const body = encodeURIComponent(
+            'Hello Feni Home BD Team,\n\n' +
+            'Please permanently delete my account and all associated data.\n\n' +
+            'Name: ' + name + '\n' +
+            'Registered Email: ' + email + '\n' +
+            'Phone Number: ' + phone + '\n' +
+            'Reason: ' + reason
+        );
+        window.location.href = 'mailto:mdtusharbay@gmail.com?subject=' + subject + '&body=' + body;
+        document.getElementById('formContainer').style.display = 'none';
+        document.getElementById('successPanel').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sendWhatsApp() {
+        const name = document.getElementById('fullName').value.trim() || 'User';
+        const email = document.getElementById('email').value.trim() || 'N/A';
+        const phone = document.getElementById('phone').value.trim() || 'N/A';
+        const msg = encodeURIComponent(
+            'Feni Home BD Account Deletion Request:\n' +
+            'Name: ' + name + '\n' +
+            'Email: ' + email + '\n' +
+            'Phone: ' + phone
+        );
+        window.open('https://wa.me/8801611404083?text=' + msg, '_blank');
+    }
+
+    function resetForm() {
+        document.getElementById('deleteForm').reset();
+        document.getElementById('successPanel').style.display = 'none';
+        document.getElementById('formContainer').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
